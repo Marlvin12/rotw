@@ -1,0 +1,33 @@
+# FIDS Configuration
+
+model:
+  n_features: 12
+  hidden_dim: 64
+  seq_len: 20
+  n_layers: 2
+  dropout: 0.2
+
+training:
+  local_epochs: 5
+  lr: 0.001
+  batch_size: 64
+
+privacy:
+  max_grad_norm: 1.0       # DP-SGD clipping threshold
+  noise_multiplier: 0.5    # Gaussian noise scale (higher = more private)
+  add_server_noise: true
+  server_noise_std: 0.001
+
+federation:
+  server_url: "http://localhost:8000"
+  min_clients_per_round: 2
+  max_rounds: 50
+  anomaly_threshold: 0.05  # calibrated per node after warmup
+
+nodes:
+  - id: "node-hospital"
+    data_path: "./data/hospital_traffic.pcap"
+  - id: "node-bank"
+    data_path: "./data/bank_traffic.pcap"
+  - id: "node-campus"
+    data_path: "./data/campus_traffic.pcap"
